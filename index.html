@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wristband Bike Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #111;
+      color: #f2f2f2;
+    }
+
+    header {
+      background-color: #cc0000;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    main {
+      padding: 30px 20px;
+    }
+
+    .bike-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .bike-card {
+      background: #1a1a1a;
+      border: 2px solid #cc0000;
+      border-radius: 10px;
+      padding: 20px;
+      width: 240px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .bike-card:hover {
+      transform: scale(1.05);
+    }
+
+    .bike-card h3 {
+      color: #cc0000;
+      margin-bottom: 10px;
+    }
+
+    .bike-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #1a1a1a;
+      color: #777;
+    }
+
+    .filter-buttons {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .filter-buttons button {
+      margin: 0 10px;
+      padding: 10px 20px;
+      background: #cc0000;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .filter-buttons button:hover {
+      background: #e60000;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Wristband Bike Dashboard</h1>
+  <p>Explore types of bikes connected with smart wristbands</p>
+</header>
+
+<main>
+  <div class="filter-buttons">
+    <button onclick="filterBikes('All')">All</button>
+    <button onclick="filterBikes('Electric')">Electric</button>
+    <button onclick="filterBikes('Mountain')">Mountain</button>
+    <button onclick="filterBikes('Road')">Road</button>
+  </div>
+
+  <div class="bike-section" id="bikeSection">
+    <!-- Bikes will be dynamically inserted here -->
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 SmartBike Tech
+</footer>
+
+<script>
+  const bikes = [
+    {
+      name: 'VoltEdge E-Bike',
+      type: 'Electric',
+      image: 'https://via.placeholder.com/240x140/cc0000/ffffff?text=Electric+Bike'
+    },
+    {
+      name: 'Mountain King X2',
+      type: 'Mountain',
+      image: 'https://via.placeholder.com/240x140/cc0000/ffffff?text=Mountain+Bike'
+    },
+    {
+      name: 'RoadMaster Pro',
+      type: 'Road',
+      image: 'https://via.placeholder.com/240x140/cc0000/ffffff?text=Road+Bike'
+    },
+    {
+      name: 'EcoRide 500',
+      type: 'Electric',
+      image: 'https://via.placeholder.com/240x140/cc0000/ffffff?text=Electric+Bike'
+    },
+    {
+      name: 'CliffCrusher MTB',
+      type: 'Mountain',
+      image: 'https://via.placeholder.com/240x140/cc0000/ffffff?text=Mountain+Bike'
+    },
+    {
+      name: 'Speedster R8',
+      type: 'Road',
+      image: 'https://via.placeholder.com/240x140/cc0000/ffffff?text=Road+Bike'
+    }
+  ];
+
+  const bikeSection = document.getElementById('bikeSection');
+
+  function renderBikes(filteredType = 'All') {
+    bikeSection.innerHTML = '';
+
+    const filteredBikes = filteredType === 'All'
+      ? bikes
+      : bikes.filter(bike => bike.type === filteredType);
+
+    filteredBikes.forEach(bike => {
+      const card = document.createElement('div');
+      card.className = 'bike-card';
+      card.innerHTML = `
+        <img src="${bike.image}" alt="${bike.name}" />
+        <h3>${bike.name}</h3>
+        <p>Type: ${bike.type}</p>
+      `;
+      bikeSection.appendChild(card);
+    });
+  }
+
+  function filterBikes(type) {
+    renderBikes(type);
+  }
+
+  // Initial render
+  renderBikes();
+</script>
+
+</body>
+</html>
